@@ -2,8 +2,7 @@ import React, { useEffect, useState } from "react";
 import type { AppProps } from "next/app";
 import { Hydrate, QueryClient, QueryClientProvider } from "react-query";
 import { AuthProvider } from "../config/auth";
-import { MainMenu } from "../components/MainMenu";
-import { Header } from "../components/Header";
+import { SiteHeader, SiteFooter } from "../components/Conservancy";
 import { ComingSoon } from "../components/ComingSoon";
 import { RefCapture } from "../components/shared/RefCapture";
 import { FromAppCapture } from "../components/shared/FromAppCapture";
@@ -25,12 +24,11 @@ import "../components/Terms/ElectronicSignaturesModal.css";
 import "../components/Terms/FinancialPrivacyModal.css";
 import "./app.css";
 
-const isDarkMode = (process.env.NEXT_PUBLIC_DARK_MODE || "false") === "true";
 // Every page needs a non-empty <title>; pages that set their own override this one.
 const DEFAULT_TITLE =
   process.env.NEXT_PUBLIC_PAGE_TITLE ||
   process.env.NEXT_PUBLIC_SITE_TITLE ||
-  "Store";
+  "Newtown Creek Conservancy";
 // Routes whose page covers the whole screen (the live stream viewer). The site chrome under them
 // is made inert, so keyboard and screen reader users don't move through controls they can't see.
 const FULLSCREEN_ROUTES = ["/tv/[streamId]"];
@@ -43,7 +41,8 @@ export default function MyApp({ Component, pageProps }: AppProps) {
     ? // React 18 has no typed `inert` prop; the empty string sets the attribute.
       ({ inert: "" } as Record<string, string>)
     : {};
-  const isMaint = process.env.NEXT_PUBLIC_IS_MAINT_MODE || "true";
+  // The conservancy site is live unless maintenance mode is switched on explicitly.
+  const isMaint = process.env.NEXT_PUBLIC_IS_MAINT_MODE || "false";
 
   useEffect(() => {
     console.log("MAINT? ", isMaint);
@@ -111,25 +110,17 @@ export default function MyApp({ Component, pageProps }: AppProps) {
               </a>
               <div className="contents" {...chromeInert}>
                 <AppCallout variant="bar" />
-                <Header darkMode={isDarkMode} />
-                <MainMenu
-                  showMenuHeader
-                  onMenuItemClick={(key: string) => router.push(key)}
-                  customBurgerIcon={<i className="btb bt-bars" />}
-                  pcMenuItemClassName={"pc-menu-item"}
-                  pcWrapClassName={"pc-menu-wrap"}
-                  outterContainerId={"outter-container"}
-                  pageWrapId={"page-wrap"}
-                  animationType={"slide"}
-                  right={false}
-                />
+                <SiteHeader />
               </div>
               <main
                 id="main-content"
                 tabIndex={-1}
                 className="flex min-h-0 flex-1 flex-col overflow-auto focus:outline-none"
               >
-                <Component {...pageProps} wholesale={wholesale} />
+                <div className="flex min-h-full shrink-0 flex-col">
+                  <Component {...pageProps} wholesale={wholesale} />
+                  <SiteFooter />
+                </div>
               </main>
               {/* Chat widget and visit tracking: nothing loads unless their flags are on. */}
               <StorefrontChat

@@ -4,27 +4,27 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 0 0% 0%;
+    /* Newtown Creek Conservancy: paper, ink and creek-water teal. */
+    --background: 40 33% 97%;
+    --foreground: 200 30% 12%;
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 0%;
+    --card-foreground: 200 30% 12%;
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 0%;
-    /* Brand colour: dark enough to pass WCAG AA (4.5:1) as text on white and behind white
-       text. Forks override --brand (and --primary/--ring) with their own colour. */
-    --brand: 0 55% 48%;
+    --popover-foreground: 200 30% 12%;
+    /* Teal passes WCAG AA as text on the paper background and behind white text. */
+    --brand: 182 62% 24%;
     --primary: var(--brand);
     --primary-foreground: 0 0% 100%;
-    --secondary: 18 49% 82%;
-    --secondary-foreground: 0 0% 0%;
-    --muted: 0 0% 93%;
-    --muted-foreground: 0 0% 40%;
-    --accent: 0 0% 93%;
-    --accent-foreground: 0 0% 0%;
-    --destructive: 0 58% 53%;
+    --secondary: 85 22% 86%;
+    --secondary-foreground: 200 30% 12%;
+    --muted: 40 20% 92%;
+    --muted-foreground: 200 12% 35%;
+    --accent: 85 22% 86%;
+    --accent-foreground: 200 30% 12%;
+    --destructive: 0 58% 45%;
     --destructive-foreground: 0 0% 100%;
-    --border: 0 0% 77%;
-    --input: 0 0% 77%;
+    --border: 40 12% 80%;
+    --input: 40 12% 80%;
     --ring: var(--brand);
     --radius: 0.5rem;
   }
