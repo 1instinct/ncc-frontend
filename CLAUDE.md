@@ -1,3 +1,26 @@
+# ncc-frontend: Newtown Creek Conservancy
+
+This repo is the **Newtown Creek Conservancy** fork of `1instinct/dna-frontend`: the
+informational site of a New York not-for-profit working on Newtown Creek (Brooklyn and Queens).
+Everything below the line is the upstream file, kept so upstream merges stay clean; the rules
+about "no product names" apply to upstream, not to this fork's own layer.
+
+## The conservancy layer
+
+1. Copy lives as typed data in `content/conservancy/`: `site.ts` (name, nav, placeholders),
+   `pages.ts` (manifesto, charter, conservation, CRM plans) and `articles.ts`. Edit text there.
+1. Markup lives in `components/Conservancy/`; routes are `pages/index.ts`, `pages/charter.tsx`,
+   `pages/manifesto.tsx`, `pages/conservation.tsx`, `pages/crm.tsx` and `pages/articles/`.
+1. `pages/_app.tsx` swaps the storefront header, menu and footer for `SiteHeader` and
+   `SiteFooter`, and maintenance mode is off unless `NEXT_PUBLIC_IS_MAINT_MODE=true`. The
+   storefront routes still build but are not linked; the site needs no `dna-admin` backend.
+1. Theme tokens (teal, paper, marsh green) are in `styles/globals.css` `:root`.
+1. Every page and article is marked `status: "draft"` until the board approves it; text in
+   `[brackets]` is a placeholder. Facts carry sources; re-check them before publishing.
+1. Generic improvements belong upstream in `dna-frontend` first, then merge down.
+
+---
+
 # dna-frontend
 
 Upstream boilerplate for the DNA platform's storefront: Next.js 13.1 (Pages Router), React 18.2
